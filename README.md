@@ -1,1 +1,1 @@
-# BAD MAGIC 25 Show Program
+# BITS & BOPS 26 Show Program
