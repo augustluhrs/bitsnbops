@@ -110,7 +110,7 @@ function setup(){
     let s = createButton(section[0]).parent(program).class("buttons");
     // let secButt = [];
     // let s = createButton(section[0]).parent(program).class("expandable-button");
-    s.size(width * .75, program.height / sections.length);
+    s.size(width * .8, program.height / sections.length);
     s.style("font-size", `${width * 0.05}px`);
     s.style("float", (random() < 0.5) ? "right" : "left");
     s.style("background-color", `${random(buttColors)}`);
@@ -309,6 +309,17 @@ function mousePressed(){
       isShowingInstallations = false;
     }
   }
+
+  if (isInfoBoxUp){
+    // if ((mouseX < width * 0.25 || mouseX > width * 0.75) || (mouseY < height * 0.3 || mouseY > height * 0.8)){
+    if ((mouseX < width * 0.25 || mouseX > width * 0.75) || (mouseY < height * 0.3)){
+
+      
+      // console.log('info close');
+      // installDiv.hide();
+      // isShowingInstallations = false;
+    }
+  }
 }
 
 //
@@ -322,7 +333,7 @@ function mousePressed(){
 
 function clickInfo(index){
   let t = index.srcElement.innerText
-  console.log(t); //wtfffffff
+  // console.log(t); //wtfffffff
     if (isInfoBoxUp){
       for (let button of buttons){
         button[1].hide();
