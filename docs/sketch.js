@@ -242,17 +242,17 @@ function draw() {
   //bad hack for discouraging portrait mode
   if (windowWidth > windowHeight){
     push();
-    stroke(0);
-    strokeWeight(2);
-    fill(255);
+    stroke(255);
+    strokeWeight(5);
+    fill(0);
     // textAlign(CENTER);
     textSize(42);
     textWrap(WORD);
     text('PLEASE USE PHONE FOR BEST EXPERIENCE', width/2, height/2);
 
-    for (butt of buttons){
-      butt.hide();
-    }
+    // for (butt of buttons){
+    //   butt.hide();
+    // }
     pop();
   }
 
