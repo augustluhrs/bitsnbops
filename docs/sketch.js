@@ -134,12 +134,7 @@ function setup(){
   let t2 = createDiv('Portal \n').parent(installDiv).class("performer");
   t2.style("font-size", `${width * 0.07}px`);
   t2.style("color", "black");
-  let pSam = createDiv('Sam').parent(t2).class('performer');
-      pSam.style("font-size", `${width * 0.05}px`);
-      pSam.style("color", "blue");
-      pSam.mousePressed(()=>{
-        window.location.assign(`https://instagram.com/scpursuedbyabear`);
-      })
+  makePerformer('Sam', 'scpursuedbyabear', t2, `${width * 0.05}px`);
 
   let spacer = createDiv(' ~ * ~* ~* * ~ ~*   ~ ~*').parent(installDiv).class("performer");
   spacer.style('font-size', `${width * 0.03}px`);
@@ -149,16 +144,7 @@ function setup(){
   t3.style("color", "black");
   quadsGroup = {Ryan: "", Keliese: "", Nikolai: ""};
   for (let performer of Object.keys(quadsGroup)){
-    let p = createDiv(performer).parent(installDiv).class('performer');
-      p.style("font-size", `${width * 0.05}px`);
-    if (quadsGroup[performer] != ""){
-      p.style("color", "blue");
-      p.mousePressed(()=>{
-        window.location.assign(`https://instagram.com/${quadsGroup[performer]}`);
-      })
-    } else {
-      p.style("color", "black");
-    }
+    makePerformer(performer, quadsGroup[performer], installDiv, `${width * 0.05}px`);
   }
   let spacer2 = createDiv(' ~ * ~* ~* * ~ ~*   ~ ~*').parent(installDiv).class("performer");
   spacer2.style('font-size', `${width * 0.03}px`);
@@ -298,6 +284,7 @@ function draw() {
 //claude helped with this
 function mousePressed(event){
   const target = event && event.target;
+  if (target && target.closest && target.closest('a')) return; // let links do their thing
   const inInfoBox     = target && target.closest && target.closest('.sinfo');
   const onSectionButt = target && target.closest && target.closest('.program .buttons');
 
@@ -321,6 +308,22 @@ function hideInfo(){
     b[1].hide();
   }
   isInfoBoxUp = false;
+}
+
+// builds a performer name; real <a> link if they have an instagram handle
+function makePerformer(name, handle, parentEl, size){
+  let p;
+  if (handle){
+    p = createA(`https://instagram.com/${handle}`, name, '_blank');
+    p.style('color', 'blue');
+  } else {
+    p = createDiv(name);
+    p.style('color', 'black');
+  }
+  p.parent(parentEl).class('performer');
+  p.style('font-size', size);
+  p.style('display', 'block'); // links are inline by default; keeps one name per line
+  return p;
 }
 /*
 function mousePressed(){
@@ -359,32 +362,22 @@ function mousePressed(){
 //
 
 function clickInfo(index){
-  let t = index.srcElement.innerText
-  // console.log(t); //wtfffffff
-    if (isInfoBoxUp){
-      hideInfo();
-      // for (let button of buttons){
-        // button[1].hide();
-      // }
-    } else {
-      instOverride = true;
-      for ( let [i, section] of sections.entries()){ //idk
-        if (section[0] == t){
-          console.log(buttons[i][1]);
-          buttons[i][1].show();
-          instOverride = false;
-        }
-      }
-      if (instOverride){
-        console.log(buttons[buttons.length -1][1]);
-        buttons[buttons.length -1][1].show();
-      }
+  let t = index.srcElement.innerText;
+  if (isInfoBoxUp){
+    hideInfo();
+    return;
+  }
+  let found = false;
+  for (let [i, section] of sections.entries()){
+    if (section[0] == t){
+      buttons[i][1].show();
+      found = true;
     }
-    // isInfoBoxUp = !isInfoBoxUp
-    // if (isInfoBoxUp){
-    //   hideInfo();
-    // return;   // hideInfo already set the flag, so skip the toggle at the bottom
-}
+  }
+  if (!found){
+    buttons[buttons.length - 1][1].show();
+  }
+  isInfoBoxUp = true;
 }
 
 function makeInfo(title, performers){
@@ -403,17 +396,7 @@ function makeInfo(title, performers){
   s_div.position(width *.2, height * 0.4);
   s_div.style('background-color', "00fffacc");
   for (let performer of Object.keys(s_info)){
-    let p = createDiv(performer).parent(s_div).class('performer');
-      p.style("font-size", `${width * 0.1}px`);
-    if (s_info[performer] != ""){
-      p.style("color", "blue");
-      p.mousePressed(()=>{
-        window.location.assign(`https://instagram.com/${s_info[performer]}`);
-      })
-    } else {
-      p.style("color", "black");
-    }
-    
+    makePerformer(performer, s_info[performer], s_div, `${width * 0.1}px`);
   }
   return s_div;
 }
