@@ -23,7 +23,7 @@ let sections = [//could use tdTable csv, but fine with doing by hand for now
   ["Raven", {Qinghua: "qinghuarc", Renee: "r.yukkk ",}],
   ["Talking Head", {Ryan: "", Ella: "", Crystal: "",}],
   ["Birds Eating Seeds", {Nolan: "", Grant: "https://grantcorkum.com",}],
-  ["Dead Crossing", {Dani: "dani.n.bodner",}], 
+  ["Ground Zero", {Dani: "dani.n.bodner",}], 
   ["Shapes and Colors", {RJ: "",}],
   ["Daydream", {Pappim: "pappimm.s", Yutong: "artby_yutong", Xin: "hhhhhu_2404",}],
   // ["INSTALLATIONS", {In404: "", BetweenTwoSeas: "", d: "", Sam: ""}],
