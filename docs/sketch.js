@@ -199,7 +199,7 @@ function setup(){
   playlist.size(width * .2, height * .05);
   playlist.style("font-size", `${width * 0.03}px`);
   playlist.mousePressed(()=>{
-    window.location.assign("https://open.spotify.com/playlist/0qwGoxf1UF3ZPhemmfl97j?si=f6e4fe8216e1403a");
+    window.location.assign("https://open.spotify.com/playlist/5PQxLvALfPadZ0zeobtv1j?si=1fadf72650354dbb");
   })
   
   // testInfo = createDiv('test button').mousePressed(()=>{
@@ -218,7 +218,10 @@ function draw() {
     stroke(0);
     strokeWeight(2);
     fill(255);
-    text('PLEASE USE PHONE FOR BEST EXPERIENCE');
+    textAlign(CENTER, CENTER);
+    textSize(42);
+    textWrap(WORD);
+    text('PLEASE USE PHONE FOR BEST EXPERIENCE', width/2, height/2, width * .75 );
     pop();
   }
 
@@ -227,8 +230,8 @@ function draw() {
   tint(cloudColor);
   // image(clouds, width/2, height/2, width, height); //using half the value of the dimensions because we're drawing the image from the center of the image, not the corner
   // image(posterCenter, width/2, height/2, width, height);
-  //image(img, dx, dy, dWidth, dHeight, sx, sy, [sWidth], [sHeight], [fit], [xAlign], [yAlign])
-  image(poster, width/2, height/2, width, height, .8 * width, .28* height, .5 * width, .4 * height);
+  //image(img, dx, dy, dWidth, dHeight, sx, sy, [sWidth], [sHeight], [fit], [xAlign], [yAlign]) //.5 * width, .4 * height
+  image(poster, width/2, height/2, width/4, height/4, width/2, height/2);
   pop();
   image(pointer, mouseX + 3, mouseY + 5, flock.pointerSize, flock.pointerSize); //so we get a trail of our own pointer, size a little off rn
   
