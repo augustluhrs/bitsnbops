@@ -172,7 +172,9 @@ function setup(){
       // pLeo.mousePressed(()=>{
       //   window.location.assign(`https://instagram.com/scpursuedbyabear`);
       // })
-
+  let spacer3 = createDiv(' ~ * ~* ~* * ~ ~*   ~ ~*').parent(installDiv).class("performer");
+  spacer3.style('font-size', `${width * 0.03}px`);
+  
   let t4 = createDiv('RFID (Resurfacing Fractures in Dreams)').parent(installDiv).class("performer"); 
   t4.style("font-size", `${width * 0.07}px`);
   t4.style("color", "black");
@@ -256,7 +258,7 @@ function draw() {
     // textAlign(CENTER);
     textSize(42);
     textWrap(WORD);
-    text('PLEASE USE PHONE FOR BEST EXPERIENCE', width/2, height/2, width / 2);
+    text('PLEASE USE PHONE FOR BEST EXPERIENCE', width/2, height/2);
     pop();
   }
 
