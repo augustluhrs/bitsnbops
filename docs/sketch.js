@@ -295,7 +295,34 @@ function draw() {
 //
 //  MOUSE FUNCTIONS
 //
+//claude helped with this
+function mousePressed(event){
+  const target = event && event.target;
+  const inInfoBox     = target && target.closest && target.closest('.sinfo');
+  const onSectionButt = target && target.closest && target.closest('.program .buttons');
 
+  // close the info box when clicking anywhere that isn't the box itself
+  // (section buttons are skipped because clickInfo() already handles them)
+  if (isInfoBoxUp && !inInfoBox && !onSectionButt){
+    hideInfo();
+  }
+
+  // installations: same idea
+  const inInstall = target && target.closest && target.closest('#installDiv');
+  const onInstallButt = target === installations.elt;
+  if (isShowingInstallations && !inInstall && !onInstallButt){
+    installDiv.hide();
+    isShowingInstallations = false;
+  }
+}
+
+function hideInfo(){
+  for (let b of buttons){
+    b[1].hide();
+  }
+  isInfoBoxUp = false;
+}
+/*
 function mousePressed(){
     // button.checkBounds(mouseX, mouseY);
 
@@ -320,7 +347,7 @@ function mousePressed(){
       // isShowingInstallations = false;
     }
   }
-}
+}*/
 
 //
 //  SHOW FUNCTIONS
@@ -335,9 +362,10 @@ function clickInfo(index){
   let t = index.srcElement.innerText
   // console.log(t); //wtfffffff
     if (isInfoBoxUp){
-      for (let button of buttons){
-        button[1].hide();
-      }
+      hideInfo();
+      // for (let button of buttons){
+        // button[1].hide();
+      // }
     } else {
       instOverride = true;
       for ( let [i, section] of sections.entries()){ //idk
@@ -352,7 +380,11 @@ function clickInfo(index){
         buttons[buttons.length -1][1].show();
       }
     }
-    isInfoBoxUp = !isInfoBoxUp
+    // isInfoBoxUp = !isInfoBoxUp
+    // if (isInfoBoxUp){
+    //   hideInfo();
+    // return;   // hideInfo already set the flag, so skip the toggle at the bottom
+}
 }
 
 function makeInfo(title, performers){
