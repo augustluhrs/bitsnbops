@@ -17,7 +17,7 @@ let sections = [//could use tdTable csv, but fine with doing by hand for now
   ["confessions", {Antonio: "rainbowtrailmix"}],
   ["Bloom", {Crystal: "", Alice : "", Kelly : "",}],
   ["Loboto-Me", {Karo: "", Jerry: "jerry_runjie ",}],
-  ["Spiderghetti", {Ella: ""}],
+  ["You Are What You Eat", {Ella: ""}],
   ["Party at the End of the World", {Gale: "", Elaine: "",}],
   // ["INTERMISSION", {FiveMinutes: ""}],
   ["Raven", {Qinghua: "qinghuarc", Renee: "r.yukkk ",}],
