@@ -265,8 +265,8 @@ function draw() {
   tint(cloudColor);
   // image(clouds, width/2, height/2, width, height); //using half the value of the dimensions because we're drawing the image from the center of the image, not the corner
   // image(posterCenter, width/2, height/2, width, height);
-  //image(img, dx, dy, dWidth, dHeight, sx, sy, [sWidth], [sHeight], [fit], [xAlign], [yAlign]) //.5 * width, .4 * height
-  image(poster, width/2, height/2, width/4, height/4, width/2, height/2);
+  //image(img, dx,        dy,    dWidth, dHeight,     sx, sy, [sWidth], [sHeight], [fit], [xAlign], [yAlign]) //.5 * width, .4 * height
+  image(poster, width/2, height/2, width, height, width/4, height/4, width/2, height/2);
   pop();
   image(pointer, mouseX + 3, mouseY + 5, flock.pointerSize, flock.pointerSize); //so we get a trail of our own pointer, size a little off rn
   
