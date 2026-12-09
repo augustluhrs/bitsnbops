@@ -16,7 +16,7 @@ let button; //reference to the triangle button
 let sections = [//could use tdTable csv, but fine with doing by hand for now
   ["confessions", {Antonio: ""}],
   ["Bloom", {Crystal: "", Alice : "", Kelly : "",}],
-  ["Format", {Karo: "", Jerry: "",}],
+  ["Loboto-Me", {Karo: "", Jerry: "",}],
   ["Spiderghetti", {Ella: ""}],
   ["Party at the End of the World", {Gale: "", Elaine: "",}],
   // ["INTERMISSION", {FiveMinutes: ""}],
@@ -253,10 +253,10 @@ function draw() {
     stroke(0);
     strokeWeight(2);
     fill(255);
-    textAlign(CENTER);
+    // textAlign(CENTER);
     textSize(42);
     textWrap(WORD);
-    text('PLEASE USE PHONE FOR BEST EXPERIENCE', width/2, height/2, width * .75 );
+    text('PLEASE USE PHONE FOR BEST EXPERIENCE', width/2, height/2, width / 2);
     pop();
   }
 
