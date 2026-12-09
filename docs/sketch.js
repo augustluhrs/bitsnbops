@@ -132,25 +132,25 @@ function setup(){
   installDiv.style('background-color', "00fffacc");
 
   let t2 = createDiv('Portal \n').parent(installDiv).class("performer");
-  t2.style("font-size", `${width * 0.08}px`);
+  t2.style("font-size", `${width * 0.07}px`);
   t2.style("color", "black");
   let pSam = createDiv('Sam').parent(t2).class('performer');
-      pSam.style("font-size", `${width * 0.07}px`);
+      pSam.style("font-size", `${width * 0.05}px`);
       pSam.style("color", "blue");
       pSam.mousePressed(()=>{
         window.location.assign(`https://instagram.com/scpursuedbyabear`);
       })
 
   let spacer = createDiv(' ~ * ~* ~* * ~ ~*   ~ ~*').parent(installDiv).class("performer");
-  spacer.style('font-size', `${width * 0.04}px`);
+  spacer.style('font-size', `${width * 0.03}px`);
 
   let t3 = createDiv('Burn Your Quads \n').parent(installDiv).class("performer");
-  t3.style("font-size", `${width * 0.08}px`);
+  t3.style("font-size", `${width * 0.07}px`);
   t3.style("color", "black");
   quadsGroup = {Ryan: "", Keliese: "", Nikolai: ""};
   for (let performer of Object.keys(quadsGroup)){
     let p = createDiv(performer).parent(installDiv).class('performer');
-      p.style("font-size", `${width * 0.07}px`);
+      p.style("font-size", `${width * 0.05}px`);
     if (quadsGroup[performer] != ""){
       p.style("color", "blue");
       p.mousePressed(()=>{
@@ -161,30 +161,30 @@ function setup(){
     }
   }
   let spacer2 = createDiv(' ~ * ~* ~* * ~ ~*   ~ ~*').parent(installDiv).class("performer");
-  spacer.style('font-size', `${width * 0.04}px`);
+  spacer2.style('font-size', `${width * 0.03}px`);
 
   let t = createDiv('Metal Gear Drawing \n').parent(installDiv).class("performer"); 
-  t.style("font-size", `${width * 0.08}px`);
+  t.style("font-size", `${width * 0.07}px`);
   t.style("color", "black");
   let pLeo = createDiv('Leo').parent(t).class('performer');
-      pLeo.style("font-size", `${width * 0.07}px`);
+      pLeo.style("font-size", `${width * 0.05}px`);
       pLeo.style("color", "black");
       // pLeo.mousePressed(()=>{
       //   window.location.assign(`https://instagram.com/scpursuedbyabear`);
       // })
 
   let t4 = createDiv('RFID (Resurfacing Fractures in Dreams)').parent(installDiv).class("performer"); 
-  t4.style("font-size", `${width * 0.08}px`);
+  t4.style("font-size", `${width * 0.07}px`);
   t4.style("color", "black");
   let pCar = createDiv('Carissa').parent(t4).class('performer');
-      pCar.style("font-size", `${width * 0.07}px`);
+      pCar.style("font-size", `${width * 0.05}px`);
       pCar.style("color", "black");
   
   
   // waterGroup = {Nicole: "n_colez", Raphael: "boyan5024", Vivian: "vivi_ann1verse", Marian: "mariehschu"};
   // for (let performer of Object.keys(waterGroup)){
   //   let p = createDiv(performer).parent(installDiv).class('performer');
-  //     p.style("font-size", `${width * 0.07}px`);
+  //     p.style("font-size", `${width * 0.05}px`);
   //   if (waterGroup[performer] != ""){
   //     p.style("color", "blue");
   //     p.mousePressed(()=>{
