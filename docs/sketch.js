@@ -14,18 +14,18 @@ let flock; //holds the stuff flying around the mouse/screen
 let title; //holds all the characters in the title
 let button; //reference to the triangle button
 let sections = [//could use tdTable csv, but fine with doing by hand for now
-  ["Altar", {Lily: "Lilygudas", Oriana: "orianamejer", Sam: "woahsxm"}],
-  ["After the Screen", {Lucia: "iwant2batree111"}],
-  ["WRungway Gallery", {Ariel: "am.aaaariel", Florence: "dyaksh5"}],
-  ["Dentist", {Zora: "zorazora_1118", Sara: "sarafishinadaze"}],
-  ["Chicken", {Katy: "kaidikaty", Jenny: "jieyin_tan111111", Catherine: "caathy_rong"}],
+  ["confessions", {Antonio: ""}],
+  ["Bloom", {Crystal: "", Alice : "", Kelly : "",}],
+  ["Format", {Karo: "", Jerry: "",}],
+  ["Spiderghetti", {Ella: ""}],
+  ["Party at the End of the World", {Gale: "", Elaine: "",}],
   // ["INTERMISSION", {FiveMinutes: ""}],
-  ["Infection", {Theo: "mx.theolevine", Mira: "mira__aiko", Eden: "garden0f3d3n", Kiran: "whereisthewolfstew"}],
-  ["Recoil", {Magdalena: "mags_treter"}],
-  ["Jellyfish Quest", {Chiara: "chiaratabet", Z: ""}],
-  ["Under the Skin of the Earth", {Chuxi: "sheslackluster", Kexin: "ihoyanisme", Clover: "cloverzou_1013"}], 
-  ["On My Own", {Taryn: "", Hayley: "hayley_brooks_"}],
-  ["Out of the Unreal", {Emily: "universiviaaa", Kitty: "yuyu_ch3n", Zora: "zorazora_1118"}],
+  ["Raven", {Qinghua: "", Renee: "",}],
+  ["Talking Head", {Ryan: "", Ella: "", Crystal: "",}],
+  ["Birds Eating Seeds", {Nolan: "", Grant: "",}],
+  ["Dead Crossing", {Dani: "",}], 
+  ["Shapes and Colors", {RJ: "",}],
+  ["Daydream", {Pappim: "", Yutong: "", Xin: "",}],
   // ["INSTALLATIONS", {In404: "", BetweenTwoSeas: "", d: "", Sam: ""}],
   // ["", {: "", : ""}],
 ]; 
@@ -130,35 +130,70 @@ function setup(){
   installDiv.size(width * 0.7, height * 0.7);
   installDiv.position(width *.15, height * 0.05);
   installDiv.style('background-color', "00fffacc");
-  let t2 = createDiv('Game in Blackbox in Lobby: \n\n').parent(installDiv).class("performer");
+
+  let t2 = createDiv('Portal \n').parent(installDiv).class("performer");
   t2.style("font-size", `${width * 0.08}px`);
   t2.style("color", "black");
-  let t3 = createDiv('resurface \n\n').parent(installDiv).class("performer");
-  t3.style("font-size", `${width * 0.08}px`);
-  t3.style("color", "black");
+  let pSam = createDiv('Sam').parent(t2).class('performer');
+      pSam.style("font-size", `${width * 0.07}px`);
+      pSam.style("color", "blue");
+      pSam.mousePressed(()=>{
+        window.location.assign(`https://instagram.com/scpursuedbyabear`);
+      })
+
   let spacer = createDiv(' ~ * ~* ~* * ~ ~*   ~ ~*').parent(installDiv).class("performer");
   spacer.style('font-size', `${width * 0.04}px`);
 
-  let t = createDiv('Installation in 404: \n').parent(installDiv).class("performer"); 
-  t.style("font-size", `${width * 0.08}px`);
-  t.style("color", "black");
-  let t4 = createDiv('Water in Translation\n').parent(installDiv).class("performer"); 
-  t4.style("font-size", `${width * 0.08}px`);
-  t4.style("color", "black");
-  
-  waterGroup = {Nicole: "n_colez", Raphael: "boyan5024", Vivian: "vivi_ann1verse", Marian: "mariehschu"};
-  for (let performer of Object.keys(waterGroup)){
+  let t3 = createDiv('Burn Your Quads \n').parent(installDiv).class("performer");
+  t3.style("font-size", `${width * 0.08}px`);
+  t3.style("color", "black");
+  quadsGroup = {Ryan: "", Keliese: "", Nikolai: ""};
+  for (let performer of Object.keys(quadsGroup)){
     let p = createDiv(performer).parent(installDiv).class('performer');
       p.style("font-size", `${width * 0.07}px`);
-    if (waterGroup[performer] != ""){
+    if (quadsGroup[performer] != ""){
       p.style("color", "blue");
       p.mousePressed(()=>{
-        window.location.assign(`https://instagram.com/${waterGroup[performer]}`);
+        window.location.assign(`https://instagram.com/${quadsGroup[performer]}`);
       })
     } else {
       p.style("color", "black");
     }
   }
+  let spacer2 = createDiv(' ~ * ~* ~* * ~ ~*   ~ ~*').parent(installDiv).class("performer");
+  spacer.style('font-size', `${width * 0.04}px`);
+
+  let t = createDiv('Metal Gear Drawing \n').parent(installDiv).class("performer"); 
+  t.style("font-size", `${width * 0.08}px`);
+  t.style("color", "black");
+  let pLeo = createDiv('Leo').parent(t).class('performer');
+      pLeo.style("font-size", `${width * 0.07}px`);
+      pLeo.style("color", "black");
+      // pLeo.mousePressed(()=>{
+      //   window.location.assign(`https://instagram.com/scpursuedbyabear`);
+      // })
+
+  let t4 = createDiv('RFID (Resurfacing Fractures in Dreams)').parent(installDiv).class("performer"); 
+  t4.style("font-size", `${width * 0.08}px`);
+  t4.style("color", "black");
+  let pCar = createDiv('Carissa').parent(t4).class('performer');
+      pCar.style("font-size", `${width * 0.07}px`);
+      pCar.style("color", "black");
+  
+  
+  // waterGroup = {Nicole: "n_colez", Raphael: "boyan5024", Vivian: "vivi_ann1verse", Marian: "mariehschu"};
+  // for (let performer of Object.keys(waterGroup)){
+  //   let p = createDiv(performer).parent(installDiv).class('performer');
+  //     p.style("font-size", `${width * 0.07}px`);
+  //   if (waterGroup[performer] != ""){
+  //     p.style("color", "blue");
+  //     p.mousePressed(()=>{
+  //       window.location.assign(`https://instagram.com/${waterGroup[performer]}`);
+  //     })
+  //   } else {
+  //     p.style("color", "black");
+  //   }
+  // }
   installDiv.hide();
 
   installations = createButton("INSTALLATIONS").class("buttons");
