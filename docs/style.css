@@ -29,6 +29,11 @@ program {
   box-shadow: 0 8px 16px 0 rgba(0,0,0,0.2), 0 6px 20px 0 rgba(0,0,0,0.19);
 }
 
+.program .buttons {
+  white-space: nowrap; /* section titles stay on one line */
+  overflow: hidden;
+}
+
 .buttons:hover {
   background-color: white;
   color: rgb(108,112,45);

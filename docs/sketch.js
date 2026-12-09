@@ -122,6 +122,10 @@ function setup(){
     buttons.push([s, makeInfo(section[0],section[1])]);
     index++; //shhhhh
   }
+  // shrink any section title that's too long for one line
+  // (re-run once the custom font loads, since it changes text width)
+  fitSectionText();
+  document.fonts.ready.then(fitSectionText);
   
   
   
@@ -312,6 +316,19 @@ function hideInfo(){
     b[1].hide();
   }
   isInfoBoxUp = false;
+}
+
+// keeps section button text on one line, shrinking the font until it fits
+function fitSectionText(){
+  for (let [b] of buttons){
+    let el = b.elt;
+    let size = width * 0.06;
+    el.style.fontSize = `${size}px`;
+    while (el.scrollWidth > el.clientWidth && size > 8){
+      size -= 1;
+      el.style.fontSize = `${size}px`;
+    }
+  }
 }
 
 // builds a performer name; real <a> link if they have an instagram handle
