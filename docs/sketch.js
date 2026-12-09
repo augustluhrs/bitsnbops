@@ -14,18 +14,18 @@ let flock; //holds the stuff flying around the mouse/screen
 let title; //holds all the characters in the title
 let button; //reference to the triangle button
 let sections = [//could use tdTable csv, but fine with doing by hand for now
-  ["confessions", {Antonio: ""}],
+  ["confessions", {Antonio: "rainbowtrailmix"}],
   ["Bloom", {Crystal: "", Alice : "", Kelly : "",}],
-  ["Loboto-Me", {Karo: "", Jerry: "",}],
+  ["Loboto-Me", {Karo: "", Jerry: "jerry_runjie ",}],
   ["Spiderghetti", {Ella: ""}],
   ["Party at the End of the World", {Gale: "", Elaine: "",}],
   // ["INTERMISSION", {FiveMinutes: ""}],
-  ["Raven", {Qinghua: "", Renee: "",}],
+  ["Raven", {Qinghua: "qinghuarc", Renee: "r.yukkk ",}],
   ["Talking Head", {Ryan: "", Ella: "", Crystal: "",}],
   ["Birds Eating Seeds", {Nolan: "", Grant: "",}],
-  ["Dead Crossing", {Dani: "",}], 
+  ["Dead Crossing", {Dani: "dani.n.bodner",}], 
   ["Shapes and Colors", {RJ: "",}],
-  ["Daydream", {Pappim: "", Yutong: "", Xin: "",}],
+  ["Daydream", {Pappim: "pappimm.s", Yutong: "artby_yutong", Xin: "hhhhhu_2404",}],
   // ["INSTALLATIONS", {In404: "", BetweenTwoSeas: "", d: "", Sam: ""}],
   // ["", {: "", : ""}],
 ]; 
