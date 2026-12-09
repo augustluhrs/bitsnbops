@@ -245,6 +245,10 @@ function draw() {
     textSize(42);
     textWrap(WORD);
     text('PLEASE USE PHONE FOR BEST EXPERIENCE', width/2, height/2);
+
+    for (butt of buttons){
+      butt.hide();
+    }
     pop();
   }
 
