@@ -1,6 +1,8 @@
 /*
     ~ * ~ * ~ * 
     CLIENT
+
+    forgive the duct taped tech debt
     ~ * ~ * ~ * 
 */
 
@@ -43,14 +45,14 @@ let fonts = []; // the array of custom fonts
 let fontSize;
 let installDiv;
 let akronim, cherrybomb, eater, griffy, kablammo, mochiy, pressstart, rock3D, rubikIso, rubikMoonrocks, rubikPuddles; //the references to the custom fonts getting loaded
-
+let buttColors = ["#00fffa88","#00fffa88", "#00ffaf88", "#00ff5188", "#238e45c7"]
 function preload() {
   // poster = loadImage('https://cdn.glitch.global/d01f7cb8-7120-4c82-9d9c-4b8ddeebdb9a/GlitchGala_VerticalPoster.jpg?v=1733970845771');
   // posterSquare = loadImage('https://cdn.glitch.global/d01f7cb8-7120-4c82-9d9c-4b8ddeebdb9a/GlitchGala_Square.jpg?v=1733970851534');
   // posterCenter = loadImage('https://cdn.glitch.global/d01f7cb8-7120-4c82-9d9c-4b8ddeebdb9a/posterCenter.jpg?v=1733971316451');
   // showOrder = loadImage('https://cdn.glitch.global/d01f7cb8-7120-4c82-9d9c-4b8ddeebdb9a/showOrder.png?v=1733970731807');
   // poster = loadImage('./assets/images/BadMagic_flyer.png');
-  poster = loadImage('https://raw.githubusercontent.com/augustluhrs/badmagic/refs/heads/main/public/assets/images/BadMagic_Flyer.png');
+  poster = loadImage('./assets/images/BitsNBopsShowPoster.png');
   pointer = loadImage("./assets/images/pointer.png");
   // clouds = loadImage("assets/images/clouds.jpg");
   akronim= loadFont("./assets/fonts/Akronim-Regular.ttf");
@@ -95,7 +97,7 @@ function setup(){
   cloudColor.setAlpha(flock.flockParams.trailAmount); //adding transparency so we get some pointer trails when draw() loops
   
   //set up the title characters
-  let titles = ["BAD", "MAGIC", "", "", "", "", "", "", "", "", "", "", "", ""]; //empty strings just silly way of spacing
+  let titles = ["BITS &", "BOPS", "", "", "", "", "", "", "", "", "", "", "", ""]; //empty strings just silly way of spacing
   title = new Title(titles, fonts, fontSize);
   
   //set up the section buttons
@@ -111,6 +113,7 @@ function setup(){
     s.size(width * .75, program.height / sections.length);
     s.style("font-size", `${width * 0.05}px`);
     s.style("float", (random() < 0.5) ? "right" : "left");
+    s.style("background-color", `${random(buttColors)}`);
     s.mousePressed(clickInfo.bind(`${index}`));
     
     
@@ -209,6 +212,16 @@ function setup(){
 //
 
 function draw() {
+  //bad hack for discouraging portrait mode
+  if (windowWidth > windowHeight){
+    push();
+    stroke(0);
+    strokeWeight(2);
+    fill(255);
+    text('PLEASE USE PHONE FOR BEST EXPERIENCE');
+    pop();
+  }
+
   // background("#93a808"); //not using background
   push(); //isolates the changes to just whatever comes before pop()
   tint(cloudColor);
