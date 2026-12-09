@@ -253,7 +253,7 @@ function draw() {
     stroke(0);
     strokeWeight(2);
     fill(255);
-    textAlign(CENTER, CENTER);
+    textAlign(CENTER);
     textSize(42);
     textWrap(WORD);
     text('PLEASE USE PHONE FOR BEST EXPERIENCE', width/2, height/2, width * .75 );
