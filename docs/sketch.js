@@ -22,7 +22,7 @@ let sections = [//could use tdTable csv, but fine with doing by hand for now
   // ["INTERMISSION", {FiveMinutes: ""}],
   ["Raven", {Qinghua: "qinghuarc", Renee: "r.yukkk ",}],
   ["Talking Head", {Ryan: "", Ella: "", Crystal: "",}],
-  ["Birds Eating Seeds", {Nolan: "", Grant: "",}],
+  ["Birds Eating Seeds", {Nolan: "", Grant: "https://grantcorkum.com",}],
   ["Dead Crossing", {Dani: "dani.n.bodner",}], 
   ["Shapes and Colors", {RJ: "",}],
   ["Daydream", {Pappim: "pappimm.s", Yutong: "artby_yutong", Xin: "hhhhhu_2404",}],
@@ -111,7 +111,7 @@ function setup(){
     // let secButt = [];
     // let s = createButton(section[0]).parent(program).class("expandable-button");
     s.size(width * .8, program.height / sections.length);
-    s.style("font-size", `${width * 0.05}px`);
+    s.style("font-size", `${width * 0.06}px`);
     s.style("float", (random() < 0.5) ? "right" : "left");
     s.style("background-color", `${random(buttColors)}`);
     s.mousePressed(clickInfo.bind(`${index}`));
@@ -134,7 +134,7 @@ function setup(){
   let t2 = createDiv('Portal \n').parent(installDiv).class("performer");
   t2.style("font-size", `${width * 0.07}px`);
   t2.style("color", "black");
-  makePerformer('Sam', 'scpursuedbyabear', t2, `${width * 0.05}px`);
+  makePerformer('Sam', 'scpursuedbyabear', t2, `${width * 0.06}px`);
 
   let spacer = createDiv(' ~ * ~* ~* * ~ ~*   ~ ~*').parent(installDiv).class("performer");
   spacer.style('font-size', `${width * 0.03}px`);
@@ -144,7 +144,7 @@ function setup(){
   t3.style("color", "black");
   quadsGroup = {Ryan: "", Keliese: "", Nikolai: ""};
   for (let performer of Object.keys(quadsGroup)){
-    makePerformer(performer, quadsGroup[performer], installDiv, `${width * 0.05}px`);
+    makePerformer(performer, quadsGroup[performer], installDiv, `${width * 0.06}px`);
   }
   let spacer2 = createDiv(' ~ * ~* ~* * ~ ~*   ~ ~*').parent(installDiv).class("performer");
   spacer2.style('font-size', `${width * 0.03}px`);
@@ -153,7 +153,7 @@ function setup(){
   t.style("font-size", `${width * 0.07}px`);
   t.style("color", "black");
   let pLeo = createDiv('Leo').parent(t).class('performer');
-      pLeo.style("font-size", `${width * 0.05}px`);
+      pLeo.style("font-size", `${width * 0.06}px`);
       pLeo.style("color", "black");
       // pLeo.mousePressed(()=>{
       //   window.location.assign(`https://instagram.com/scpursuedbyabear`);
@@ -165,14 +165,14 @@ function setup(){
   t4.style("font-size", `${width * 0.07}px`);
   t4.style("color", "black");
   let pCar = createDiv('Carissa').parent(t4).class('performer');
-      pCar.style("font-size", `${width * 0.05}px`);
+      pCar.style("font-size", `${width * 0.06}px`);
       pCar.style("color", "black");
   
   
   // waterGroup = {Nicole: "n_colez", Raphael: "boyan5024", Vivian: "vivi_ann1verse", Marian: "mariehschu"};
   // for (let performer of Object.keys(waterGroup)){
   //   let p = createDiv(performer).parent(installDiv).class('performer');
-  //     p.style("font-size", `${width * 0.05}px`);
+  //     p.style("font-size", `${width * 0.06}px`);
   //   if (waterGroup[performer] != ""){
   //     p.style("color", "blue");
   //     p.mousePressed(()=>{
@@ -187,7 +187,7 @@ function setup(){
   installations = createButton("INSTALLATIONS").class("buttons");
   installations.position(width * .25, height * .85);
   installations.size(width * .5, height * .05);
-  installations.style("font-size", `${width * 0.05}px`);
+  installations.style("font-size", `${width * 0.06}px`);
   installations.mousePressed(()=>{
     //idk toggle display
     if(isShowingInstallations){
@@ -314,7 +314,9 @@ function hideInfo(){
 function makePerformer(name, handle, parentEl, size){
   let p;
   if (handle){
-    p = createA(`https://instagram.com/${handle}`, name, '_blank');
+    // full URLs (starting with http) are used as-is; anything else is treated as an instagram handle
+    let url = handle.startsWith('http') ? handle : `https://instagram.com/${handle}`;
+    p = createA(url, name, '_blank');
     p.style('color', 'blue');
   } else {
     p = createDiv(name);
