@@ -10,7 +10,7 @@ class Flock{
       alignmentBias: 1.5, //how much they should want to move in the same direction
       cohesionBias: 0.4, //how much they should want to be close together
       seekBias: 1, //how much they should want to follow the mouse
-      flockSize: 12, //quantity of pointers
+      flockSize: 24, //quantity of pointers
       trailAmount: .1, //the transparency of the background (adds trail)
     } || _flockParams;
     
