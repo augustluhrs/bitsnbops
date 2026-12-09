@@ -319,16 +319,26 @@ function hideInfo(){
 }
 
 // keeps section button text on one line, shrinking the font until it fits
+// (measures the text in a hidden span, since <button> doesn't report overflow reliably)
 function fitSectionText(){
+  let baseSize = width * 0.06;
+  let probe = document.createElement('span');
+  probe.style.cssText = 'position:absolute; visibility:hidden; white-space:nowrap; left:-9999px;';
+  document.body.appendChild(probe);
   for (let [b] of buttons){
     let el = b.elt;
-    let size = width * 0.06;
+    let cs = getComputedStyle(el);
+    probe.style.fontFamily = cs.fontFamily;
+    probe.style.fontWeight = cs.fontWeight;
+    probe.style.letterSpacing = cs.letterSpacing;
+    probe.style.fontSize = `${baseSize}px`;
+    probe.textContent = el.textContent;
+    let available = el.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight) - 4; // small safety margin
+    let textW = probe.offsetWidth;
+    let size = textW > available ? baseSize * available / textW : baseSize;
     el.style.fontSize = `${size}px`;
-    while (el.scrollWidth > el.clientWidth && size > 8){
-      size -= 1;
-      el.style.fontSize = `${size}px`;
-    }
   }
+  probe.remove();
 }
 
 // builds a performer name; real <a> link if they have an instagram handle
